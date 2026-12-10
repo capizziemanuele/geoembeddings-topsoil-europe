@@ -1,0 +1,29 @@
+{
+  "random": {
+    "r2_vs_soilgrids": 0.8878397194914562,
+    "r2_vs_lucas": 0.19445450890673022,
+    "offset_log": 0.38991818328804423,
+    "offset_pct": 47.685995711376634,
+    "r2_vs_lucas_without_offset": 0.3675071353581192,
+    "r_vs_lucas": 0.6093503880782529,
+    "ccc_vs_lucas": 0.503758890886486,
+    "field_model_r2": 0.47314423260226646,
+    "field_model_r": 0.6878818578017272
+  },
+  "nuts2": {
+    "r2_vs_soilgrids": 0.8800061902652936,
+    "r2_vs_lucas": 0.18850715763024184,
+    "offset_log": 0.39256621313358825,
+    "offset_pct": 48.07759088481845,
+    "r2_vs_lucas_without_offset": 0.3639182509515796,
+    "r_vs_lucas": 0.6062767397744022,
+    "ccc_vs_lucas": 0.4990552877666763,
+    "field_model_r2": 0.45056802818961506,
+    "field_model_r": 0.671394209285567
+  },
+  "soilgrids_direct": {
+    "r2_vs_lucas": 0.2577548873243586,
+    "offset_log": 0.38994460356382643,
+    "r_vs_lucas": 0.6585277844501294
+  }
+}

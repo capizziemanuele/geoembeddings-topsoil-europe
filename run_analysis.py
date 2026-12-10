@@ -10,7 +10,7 @@ from sklearn.metrics import r2_score
 from sklearn.model_selection import LeaveOneGroupOut
 from sklearn.neighbors import BallTree, KNeighborsRegressor
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
 import config as cfg
 import soc
@@ -45,13 +45,34 @@ summary["nn_logoc_correlation"] = float(
 df.groupby(["NUTS_0", "country"]).size().rename("points").reset_index() \
   .to_csv(OUT / "country_counts.csv", index=False)
 df["LC0_Desc"].value_counts().rename("points").to_csv(OUT / "land_cover_counts.csv")
+
+# samples left out before the analysis (Section 2.1)
+lucas_raw = pd.read_csv(cfg.DATA_DIR / "LUCAS-SOIL-2018.csv", low_memory=False)
+gee_ids = pd.read_csv(cfg.DATA_DIR / "AEF_LUCAS_all_2018.csv", usecols=["POINTID"])["POINTID"]
+top = lucas_raw[lucas_raw["Depth"] == "0-20 cm"]
+gone = top[~top["POINTID"].isin(gee_ids)]          # masked in Earth Engine, not exported
+summary["depth_classes"] = {k: int(v) for k, v in lucas_raw["Depth"].value_counts().items()}
+summary["missing_from_export"] = {
+    "n": len(gone), "share_pct": 100 * len(gone) / len(top),
+    "n_countries": int(gone["NUTS_0"].nunique()),
+    "by_land_cover": {k: int(v) for k, v in gone["LC0_Desc"].value_counts().items()},
+    "share_sweden_finland_pct": 100 * gone["NUTS_0"].isin(["SE", "FI"]).mean(),
+    "share_sweden_finland_kept_pct": 100 * df["NUTS_0"].isin(["SE", "FI"]).mean(),
+    "median_oc_gkg": pd.to_numeric(gone["OC"], errors="coerce").median(),
+    "above_100_gkg_pct": 100 * (pd.to_numeric(gone["OC"], errors="coerce") > 100).mean(),
+}
 print("data:", summary["n_points"], "points")
 
 
 # 2. cross-validated models
 def knn():
-    return make_pipeline(StandardScaler(),
-                         KNeighborsRegressor(n_neighbors=10, weights="distance"))
+    """Distance-weighted mean of the 10 nearest training sites.
+
+    Distances are great-circle (haversine) distances on latitude and longitude.
+    """
+    return make_pipeline(FunctionTransformer(np.radians),
+                         KNeighborsRegressor(n_neighbors=10, weights="distance",
+                                             metric="haversine", algorithm="ball_tree"))
 
 
 def linear():
@@ -98,16 +119,24 @@ for name, model, feats, target in runs:
     d = df[keep].reset_index(drop=True)
     for scheme in splits:
         sp = splits[scheme] if keep.all() else soc.folds(d, scheme)
-        pred_d, fr = soc.cross_validate(d, feats, target, sp, model)
+        if target == "logOC":       # SOC: also the residual variance for the bias correction
+            pred_d, fr, s2 = soc.cross_validate(d, feats, target, sp, model, sigma2=True)
+        else:
+            pred_d, fr = soc.cross_validate(d, feats, target, sp, model)
         pred = np.full(len(df), np.nan)
         pred[keep] = pred_d
         row = {"model": name, "target": target, "scheme": scheme,
                "n_features": len(feats), "n": len(d),
                "r2_fold_mean": fr.mean(), "r2_fold_sd": fr.std(ddof=1),
                "r2_fold_min": fr.min(), "r2_fold_max": fr.max(),
-               "r2_pooled": r2_score(d[target], pred_d)}
+               "r2_pooled": r2_score(d[target], pred_d),
+               "ccc": soc.concordance(d[target], pred_d), "rpiq": soc.rpiq(d[target], pred_d)}
         if target == "logOC":
+            # g/kg: exp(x) - 1 (median) and exp(x + s2/2) - 1 (mean, bias-corrected)
             row.update({f"{k}_gkg": v for k, v in soc.errors_gkg(df["OC"], pred).items()})
+            row.update({f"{k}_gkg_corrected": v
+                        for k, v in soc.errors_gkg(df["OC"], pred, s2).items()})
+            row["sigma2_mean"] = float(np.mean(s2))
         rows.append(row)
         fold_rows += [{"model": name, "target": target, "scheme": scheme,
                        "fold": i + 1, "r2": r} for i, r in enumerate(fr)]
@@ -170,6 +199,31 @@ direct = {
 with open(OUT / "soilgrids_direct.json", "w") as f:
     json.dump(direct, f, indent=2)
 print("SoilGrids vs LUCAS:", {k: round(v, 3) for k, v in direct.items()})
+
+# the embedding model trained on SoilGrids SOC, scored against LUCAS (pooled, log scale).
+# Most of its low R2 comes from a constant offset: SoilGrids is higher than LUCAS.
+swap = {}
+for scheme in splits:
+    p = preds[f"Embeddings|logSG_SOC|{scheme}"].to_numpy()
+    field = preds[f"Embeddings|logOC|{scheme}"].to_numpy()
+    offset = float(np.mean(p - y))
+    swap[scheme] = {
+        "r2_vs_soilgrids": r2_score(df["logSG_SOC"], p),
+        "r2_vs_lucas": r2_score(y, p),
+        "offset_log": offset, "offset_pct": 100 * np.expm1(offset),
+        "r2_vs_lucas_without_offset": r2_score(y, p - offset),
+        "r_vs_lucas": np.corrcoef(y, p)[0, 1],
+        "ccc_vs_lucas": soc.concordance(y, p),
+        "field_model_r2": r2_score(y, field),
+        "field_model_r": np.corrcoef(y, field)[0, 1],
+    }
+log_sg = np.log1p(sg)
+swap["soilgrids_direct"] = {"r2_vs_lucas": r2_score(y, log_sg),
+                            "offset_log": float(np.mean(log_sg - y)),
+                            "r_vs_lucas": np.corrcoef(y, log_sg)[0, 1]}
+with open(OUT / "soilgrids_target_vs_lucas.json", "w") as f:
+    json.dump(swap, f, indent=2, default=float)
+print("SoilGrids-trained model vs LUCAS:", swap)
 
 
 # 5. errors of the model by land cover

@@ -36,10 +36,12 @@ python make_diagrams.py
 ```
 
 `run_analysis.py` takes about 15 minutes. `requirements.txt` gives minimum
-versions only. The run behind the paper used Python 3.11.15, pandas 3.0.2,
+versions only. The results in `results/` were produced with pandas 3.0.2,
 numpy 2.4.4, scikit-learn 1.8.0 and lightgbm 4.7.0 (recorded in
-`results/manifest.json`); `requirements-pinned.txt` repeats these. Versions of
-matplotlib and geopandas were not recorded.
+`results/manifest.json`, with the Python version); `requirements-pinned.txt`
+repeats these. With newer pandas or numpy, the LightGBM models that use the
+spectral indices can differ slightly (third decimal of R²); the ridge models do
+not change. Versions of matplotlib and geopandas were not recorded.
 
 `make_figures.py` and `make_diagrams.py` need the site-level table
 `results/points.csv.gz`, which holds LUCAS coordinates and measured OC and is

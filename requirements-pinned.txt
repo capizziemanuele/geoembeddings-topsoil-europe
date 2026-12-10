@@ -1,4 +1,5 @@
-# versions recorded in results/manifest.json (Python 3.11.15)
+# versions recorded in results/manifest.json (Python 3.11 for the submitted
+# version, 3.12 for the revision; both give the same results)
 pandas==3.0.2
 numpy==2.4.4
 scikit-learn==1.8.0

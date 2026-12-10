@@ -1,100 +1,100 @@
 model,target,scheme,fold,r2
 "Position, linear",logOC,random,1,0.15300640620716244
 "Position, linear",logOC,random,2,0.16125643580686122
-"Position, linear",logOC,random,3,0.15002790490293527
+"Position, linear",logOC,random,3,0.1500279049029355
 "Position, linear",logOC,random,4,0.15769334633006737
 "Position, linear",logOC,random,5,0.15222206788937398
 "Position, linear",logOC,nuts2,1,-0.011835870492111766
-"Position, linear",logOC,nuts2,2,0.12771818047457795
+"Position, linear",logOC,nuts2,2,0.12771818047457806
 "Position, linear",logOC,nuts2,3,0.10576134316888164
 "Position, linear",logOC,nuts2,4,0.09829897596351855
 "Position, linear",logOC,nuts2,5,0.21597985232267392
-"Position, nearest neighbours",logOC,random,1,0.42648509238345045
-"Position, nearest neighbours",logOC,random,2,0.4306554209453649
-"Position, nearest neighbours",logOC,random,3,0.4141191582040512
-"Position, nearest neighbours",logOC,random,4,0.4159072062432485
-"Position, nearest neighbours",logOC,random,5,0.414057891776588
-"Position, nearest neighbours",logOC,nuts2,1,-0.1575142703349739
-"Position, nearest neighbours",logOC,nuts2,2,0.2840194695559992
-"Position, nearest neighbours",logOC,nuts2,3,0.11029064572167435
-"Position, nearest neighbours",logOC,nuts2,4,0.229914093004838
-"Position, nearest neighbours",logOC,nuts2,5,0.24659806592233424
+"Position, nearest neighbours",logOC,random,1,0.42584794428825623
+"Position, nearest neighbours",logOC,random,2,0.4273081841426998
+"Position, nearest neighbours",logOC,random,3,0.4113559392670899
+"Position, nearest neighbours",logOC,random,4,0.41106416498509557
+"Position, nearest neighbours",logOC,random,5,0.40956524579264764
+"Position, nearest neighbours",logOC,nuts2,1,-0.15946259594421996
+"Position, nearest neighbours",logOC,nuts2,2,0.28393415862757854
+"Position, nearest neighbours",logOC,nuts2,3,0.10651087824198846
+"Position, nearest neighbours",logOC,nuts2,4,0.23325540349168994
+"Position, nearest neighbours",logOC,nuts2,5,0.2254513216432832
 Land cover class,logOC,random,1,0.2864428415232403
 Land cover class,logOC,random,2,0.2972457007820156
 Land cover class,logOC,random,3,0.2745836173019143
 Land cover class,logOC,random,4,0.291840550058144
-Land cover class,logOC,random,5,0.2686189013696949
+Land cover class,logOC,random,5,0.268618901369695
 Land cover class,logOC,nuts2,1,0.1998924158162222
 Land cover class,logOC,nuts2,2,0.2723366049093764
-Land cover class,logOC,nuts2,3,0.18956008739918329
+Land cover class,logOC,nuts2,3,0.18956008739918317
 Land cover class,logOC,nuts2,4,0.27052513378249743
-Land cover class,logOC,nuts2,5,0.3047538212760802
+Land cover class,logOC,nuts2,5,0.3047538212760801
 NDVI + BSI,logOC,random,1,0.26532883788181805
-NDVI + BSI,logOC,random,2,0.28820646375784253
+NDVI + BSI,logOC,random,2,0.28820646375784265
 NDVI + BSI,logOC,random,3,0.26528341713767634
 NDVI + BSI,logOC,random,4,0.2915485119905121
 NDVI + BSI,logOC,random,5,0.26700005228090284
-NDVI + BSI,logOC,nuts2,1,0.2256409184626107
+NDVI + BSI,logOC,nuts2,1,0.2256409184626108
 NDVI + BSI,logOC,nuts2,2,0.27775878935546006
 NDVI + BSI,logOC,nuts2,3,0.18078593151700983
 NDVI + BSI,logOC,nuts2,4,0.2264974735539268
 NDVI + BSI,logOC,nuts2,5,0.3014716261805639
-Spectral indices,logOC,random,1,0.3109635230338974
+Spectral indices,logOC,random,1,0.3109635230338983
 Spectral indices,logOC,random,2,0.3276330773421793
 Spectral indices,logOC,random,3,0.3061973820146201
 Spectral indices,logOC,random,4,0.3292294642247846
-Spectral indices,logOC,random,5,0.30687284577513096
-Spectral indices,logOC,nuts2,1,0.2791045474936307
+Spectral indices,logOC,random,5,0.30687284577513085
+Spectral indices,logOC,nuts2,1,0.2791045474936299
 Spectral indices,logOC,nuts2,2,0.327892766532772
 Spectral indices,logOC,nuts2,3,0.2080347563943321
 Spectral indices,logOC,nuts2,4,0.25710529998564
-Spectral indices,logOC,nuts2,5,0.35319696942234546
+Spectral indices,logOC,nuts2,5,0.3531969694223466
 Embeddings,logOC,random,1,0.4753975355459876
-Embeddings,logOC,random,2,0.4884875373591562
-Embeddings,logOC,random,3,0.4601125897685375
+Embeddings,logOC,random,2,0.4884875373591563
+Embeddings,logOC,random,3,0.46011258976853775
 Embeddings,logOC,random,4,0.47794502758358726
 Embeddings,logOC,random,5,0.46202382987310553
-Embeddings,logOC,nuts2,1,0.4013775972376139
-Embeddings,logOC,nuts2,2,0.4811888590942045
-Embeddings,logOC,nuts2,3,0.3380188589322618
-Embeddings,logOC,nuts2,4,0.44682659996207474
-Embeddings,logOC,nuts2,5,0.4883149068778503
-Embeddings + spectral,logOC,random,1,0.47562760308832874
-Embeddings + spectral,logOC,random,2,0.48855151911886174
-Embeddings + spectral,logOC,random,3,0.4598143959631047
-Embeddings + spectral,logOC,random,4,0.4769775338308797
-Embeddings + spectral,logOC,random,5,0.46324178120700343
-Embeddings + spectral,logOC,nuts2,1,0.40284179251800845
+Embeddings,logOC,nuts2,1,0.40137759723761346
+Embeddings,logOC,nuts2,2,0.4811888590942046
+Embeddings,logOC,nuts2,3,0.33801885893226236
+Embeddings,logOC,nuts2,4,0.44682659996207463
+Embeddings,logOC,nuts2,5,0.48831490687784984
+Embeddings + spectral,logOC,random,1,0.4756276030883292
+Embeddings + spectral,logOC,random,2,0.48855151911886185
+Embeddings + spectral,logOC,random,3,0.45981439596310525
+Embeddings + spectral,logOC,random,4,0.4769775338308796
+Embeddings + spectral,logOC,random,5,0.463241781207003
+Embeddings + spectral,logOC,nuts2,1,0.40284179251800767
 Embeddings + spectral,logOC,nuts2,2,0.48119072069135504
-Embeddings + spectral,logOC,nuts2,3,0.3323099801018162
-Embeddings + spectral,logOC,nuts2,4,0.4452973956798779
-Embeddings + spectral,logOC,nuts2,5,0.48881561100042314
+Embeddings + spectral,logOC,nuts2,3,0.3323099801018151
+Embeddings + spectral,logOC,nuts2,4,0.44529739567987714
+Embeddings + spectral,logOC,nuts2,5,0.4888156110004226
 SoilGrids properties,logOC,random,1,0.5276742913967374
 SoilGrids properties,logOC,random,2,0.5393269262926454
 SoilGrids properties,logOC,random,3,0.5284164465550734
-SoilGrids properties,logOC,random,4,0.5303954107643659
+SoilGrids properties,logOC,random,4,0.5303954107643658
 SoilGrids properties,logOC,random,5,0.5228911824670732
-SoilGrids properties,logOC,nuts2,1,0.5143722405026375
+SoilGrids properties,logOC,nuts2,1,0.5143722405026374
 SoilGrids properties,logOC,nuts2,2,0.5148753630844147
-SoilGrids properties,logOC,nuts2,3,0.43527326944214817
-SoilGrids properties,logOC,nuts2,4,0.5210185540295214
-SoilGrids properties,logOC,nuts2,5,0.5409706777350372
+SoilGrids properties,logOC,nuts2,3,0.43527326944214806
+SoilGrids properties,logOC,nuts2,4,0.5210185540295215
+SoilGrids properties,logOC,nuts2,5,0.540970677735037
 SoilGrids + embeddings,logOC,random,1,0.5978065586321484
-SoilGrids + embeddings,logOC,random,2,0.5993208966343251
-SoilGrids + embeddings,logOC,random,3,0.5965450335240832
-SoilGrids + embeddings,logOC,random,4,0.5999787438021478
+SoilGrids + embeddings,logOC,random,2,0.5993208966343253
+SoilGrids + embeddings,logOC,random,3,0.5965450335240834
+SoilGrids + embeddings,logOC,random,4,0.5999787438021476
 SoilGrids + embeddings,logOC,random,5,0.5950057512346243
-SoilGrids + embeddings,logOC,nuts2,1,0.5863628637440519
-SoilGrids + embeddings,logOC,nuts2,2,0.5963285352356772
-SoilGrids + embeddings,logOC,nuts2,3,0.49577293758226126
-SoilGrids + embeddings,logOC,nuts2,4,0.5797979797131597
-SoilGrids + embeddings,logOC,nuts2,5,0.5964599940738461
+SoilGrids + embeddings,logOC,nuts2,1,0.5863628637440517
+SoilGrids + embeddings,logOC,nuts2,2,0.5963285352356773
+SoilGrids + embeddings,logOC,nuts2,3,0.49577293758226104
+SoilGrids + embeddings,logOC,nuts2,4,0.5797979797131595
+SoilGrids + embeddings,logOC,nuts2,5,0.5964599940738462
 NDVI + BSI,logN,random,1,0.1952624947453715
-NDVI + BSI,logN,random,2,0.17946753728851772
+NDVI + BSI,logN,random,2,0.17946753728851794
 NDVI + BSI,logN,random,3,0.1771106797595957
-NDVI + BSI,logN,random,4,0.1800118619060127
+NDVI + BSI,logN,random,4,0.18001186190601282
 NDVI + BSI,logN,random,5,0.19758582088949406
-NDVI + BSI,logN,nuts2,1,0.16824952164813278
+NDVI + BSI,logN,nuts2,1,0.16824952164813256
 NDVI + BSI,logN,nuts2,2,0.2649067769295297
 NDVI + BSI,logN,nuts2,3,0.09472606908044345
 NDVI + BSI,logN,nuts2,4,0.1311901770784537
@@ -105,80 +105,80 @@ Spectral indices,logN,random,3,0.18860637203382147
 Spectral indices,logN,random,4,0.18680795225646962
 Spectral indices,logN,random,5,0.20733671998583336
 Spectral indices,logN,nuts2,1,0.17402264605378115
-Spectral indices,logN,nuts2,2,0.27928867143021696
+Spectral indices,logN,nuts2,2,0.2792886714302171
 Spectral indices,logN,nuts2,3,0.11161417243584393
 Spectral indices,logN,nuts2,4,0.13526152293013916
-Spectral indices,logN,nuts2,5,0.236543688781235
-Embeddings,logN,random,1,0.373637024002931
+Spectral indices,logN,nuts2,5,0.23654368878123488
+Embeddings,logN,random,1,0.37363702400293086
 Embeddings,logN,random,2,0.3574317957140659
 Embeddings,logN,random,3,0.33634491279772905
 Embeddings,logN,random,4,0.3441342606331793
-Embeddings,logN,random,5,0.3412703638960801
-Embeddings,logN,nuts2,1,0.3384026905855855
-Embeddings,logN,nuts2,2,0.4162656424783211
+Embeddings,logN,random,5,0.34127036389608
+Embeddings,logN,nuts2,1,0.33840269058558536
+Embeddings,logN,nuts2,2,0.4162656424783213
 Embeddings,logN,nuts2,3,0.2026696111949633
-Embeddings,logN,nuts2,4,0.27627271134198617
-Embeddings,logN,nuts2,5,0.37996989998671826
+Embeddings,logN,nuts2,4,0.27627271134198594
+Embeddings,logN,nuts2,5,0.37996989998671793
 NDVI + BSI,pH_H2O,random,1,0.3729427154121491
 NDVI + BSI,pH_H2O,random,2,0.367540164592018
 NDVI + BSI,pH_H2O,random,3,0.3496835868339975
 NDVI + BSI,pH_H2O,random,4,0.3526834476474672
 NDVI + BSI,pH_H2O,random,5,0.38240349099345017
 NDVI + BSI,pH_H2O,nuts2,1,0.0950471081516443
-NDVI + BSI,pH_H2O,nuts2,2,0.344678249806351
+NDVI + BSI,pH_H2O,nuts2,2,0.3446782498063511
 NDVI + BSI,pH_H2O,nuts2,3,0.3209650548213099
-NDVI + BSI,pH_H2O,nuts2,4,0.2159167497645872
+NDVI + BSI,pH_H2O,nuts2,4,0.21591674976458708
 NDVI + BSI,pH_H2O,nuts2,5,0.3891169346212582
-Spectral indices,pH_H2O,random,1,0.4722963198185637
-Spectral indices,pH_H2O,random,2,0.459057956092765
+Spectral indices,pH_H2O,random,1,0.4722963198185639
+Spectral indices,pH_H2O,random,2,0.4590579560927651
 Spectral indices,pH_H2O,random,3,0.44258877390286777
-Spectral indices,pH_H2O,random,4,0.44344263239346793
-Spectral indices,pH_H2O,random,5,0.47628365855189614
-Spectral indices,pH_H2O,nuts2,1,0.2216885923936791
-Spectral indices,pH_H2O,nuts2,2,0.41485653884394713
-Spectral indices,pH_H2O,nuts2,3,0.4576403270392603
-Spectral indices,pH_H2O,nuts2,4,0.32710156421761116
-Spectral indices,pH_H2O,nuts2,5,0.48370460857266884
-Embeddings,pH_H2O,random,1,0.6540707077026742
+Spectral indices,pH_H2O,random,4,0.4434426323934678
+Spectral indices,pH_H2O,random,5,0.4762836585518958
+Spectral indices,pH_H2O,nuts2,1,0.22168859239368044
+Spectral indices,pH_H2O,nuts2,2,0.41485653884394813
+Spectral indices,pH_H2O,nuts2,3,0.4576403270392607
+Spectral indices,pH_H2O,nuts2,4,0.3271015642176117
+Spectral indices,pH_H2O,nuts2,5,0.4837046085726685
+Embeddings,pH_H2O,random,1,0.6540707077026744
 Embeddings,pH_H2O,random,2,0.6553269778165354
-Embeddings,pH_H2O,random,3,0.650243715824235
-Embeddings,pH_H2O,random,4,0.6393058024632448
-Embeddings,pH_H2O,random,5,0.6665553897837713
-Embeddings,pH_H2O,nuts2,1,0.4861446720654832
-Embeddings,pH_H2O,nuts2,2,0.5998061511262038
-Embeddings,pH_H2O,nuts2,3,0.6174529850584083
-Embeddings,pH_H2O,nuts2,4,0.6294794106374666
+Embeddings,pH_H2O,random,3,0.6502437158242349
+Embeddings,pH_H2O,random,4,0.6393058024632446
+Embeddings,pH_H2O,random,5,0.666555389783771
+Embeddings,pH_H2O,nuts2,1,0.48614467206548295
+Embeddings,pH_H2O,nuts2,2,0.5998061511262043
+Embeddings,pH_H2O,nuts2,3,0.6174529850584086
+Embeddings,pH_H2O,nuts2,4,0.6294794106374668
 Embeddings,pH_H2O,nuts2,5,0.6655088219942944
 NDVI + BSI,logSG_SOC,random,1,0.5014191070980745
-NDVI + BSI,logSG_SOC,random,2,0.5209282007527392
+NDVI + BSI,logSG_SOC,random,2,0.5209282007527393
 NDVI + BSI,logSG_SOC,random,3,0.4939822520316641
 NDVI + BSI,logSG_SOC,random,4,0.4758687462991714
 NDVI + BSI,logSG_SOC,random,5,0.507868125638074
-NDVI + BSI,logSG_SOC,nuts2,1,0.12785440710248663
-NDVI + BSI,logSG_SOC,nuts2,2,0.4438940713776396
-NDVI + BSI,logSG_SOC,nuts2,3,0.30990133431451883
-NDVI + BSI,logSG_SOC,nuts2,4,0.42330714839583305
-NDVI + BSI,logSG_SOC,nuts2,5,0.5121079325948613
-Spectral indices,logSG_SOC,random,1,0.5797992672727025
-Spectral indices,logSG_SOC,random,2,0.5828192888403455
-Spectral indices,logSG_SOC,random,3,0.5688444474275423
-Spectral indices,logSG_SOC,random,4,0.5484491317942826
-Spectral indices,logSG_SOC,random,5,0.5718811948288549
-Spectral indices,logSG_SOC,nuts2,1,0.22379461516174504
-Spectral indices,logSG_SOC,nuts2,2,0.5017763302050013
-Spectral indices,logSG_SOC,nuts2,3,0.44568458002972255
-Spectral indices,logSG_SOC,nuts2,4,0.5304093677571513
-Spectral indices,logSG_SOC,nuts2,5,0.5755317914348582
+NDVI + BSI,logSG_SOC,nuts2,1,0.12785440710248752
+NDVI + BSI,logSG_SOC,nuts2,2,0.4438940713776397
+NDVI + BSI,logSG_SOC,nuts2,3,0.3099013343145184
+NDVI + BSI,logSG_SOC,nuts2,4,0.42330714839583317
+NDVI + BSI,logSG_SOC,nuts2,5,0.5121079325948614
+Spectral indices,logSG_SOC,random,1,0.5797992672727024
+Spectral indices,logSG_SOC,random,2,0.5828192888403458
+Spectral indices,logSG_SOC,random,3,0.5688444474275425
+Spectral indices,logSG_SOC,random,4,0.5484491317942828
+Spectral indices,logSG_SOC,random,5,0.5718811948288546
+Spectral indices,logSG_SOC,nuts2,1,0.2237946151617457
+Spectral indices,logSG_SOC,nuts2,2,0.5017763302050022
+Spectral indices,logSG_SOC,nuts2,3,0.44568458002972233
+Spectral indices,logSG_SOC,nuts2,4,0.530409367757151
+Spectral indices,logSG_SOC,nuts2,5,0.5755317914348581
 Embeddings,logSG_SOC,random,1,0.8867878250579108
-Embeddings,logSG_SOC,random,2,0.8946803088433921
+Embeddings,logSG_SOC,random,2,0.894680308843392
 Embeddings,logSG_SOC,random,3,0.8875968515827369
-Embeddings,logSG_SOC,random,4,0.8815958477894744
+Embeddings,logSG_SOC,random,4,0.8815958477894745
 Embeddings,logSG_SOC,random,5,0.8880617171989451
-Embeddings,logSG_SOC,nuts2,1,0.7582262542646229
-Embeddings,logSG_SOC,nuts2,2,0.8470589771485979
+Embeddings,logSG_SOC,nuts2,1,0.7582262542646233
+Embeddings,logSG_SOC,nuts2,2,0.8470589771485978
 Embeddings,logSG_SOC,nuts2,3,0.8769631466614735
-Embeddings,logSG_SOC,nuts2,4,0.8791045316104766
-Embeddings,logSG_SOC,nuts2,5,0.8933808938670973
+Embeddings,logSG_SOC,nuts2,4,0.8791045316104764
+Embeddings,logSG_SOC,nuts2,5,0.8933808938670975
 LightGBM spectral indices,logOC,random,1,0.33164592263547377
 LightGBM spectral indices,logOC,random,2,0.3370345003541949
 LightGBM spectral indices,logOC,random,3,0.30469607565092205

@@ -280,7 +280,7 @@ def fig4():
             ys = yy + (0.5 - i) * 0.36
             ax.barh(ys, vals, 0.34, color=col, zorder=2, label=m)
             for yi, v in zip(ys, vals):
-                ax.text(v + xmax * 0.012, yi, f"{v:.0f}", va="center", fontsize=8)
+                ax.text(v + xmax * 0.012, yi, f"{v:.1f}", va="center", fontsize=8)
         ax.set_xlim(0, xmax)
         ax.set_ylim(-0.6, len(order) - 0.4)
         ax.set_xlabel(label)
@@ -320,7 +320,7 @@ def fig5():
     ax.axvline(s["mean_r2_embeddings"], color=C["emb"], lw=0.9, ls="--", zorder=2,
                label=f"mean, embeddings ({s['mean_r2_embeddings']:.2f})")
     ax.set_yticks(y)
-    ax.set_yticklabels(t.country)
+    ax.set_yticklabels([f"{c} ({n:,})" for c, n in zip(t.country, t.n)])   # number of sites
     ax.set_xlim(-0.62, 0.6)
     ax.set_xticks([-0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6])
     ax.set_xticklabels(["−0.6", "−0.4", "−0.2", "0", "0.2", "0.4", "0.6"])
@@ -399,7 +399,7 @@ def fig6():
              ("Embeddings, random", "Embeddings", "random"), ("Embeddings, NUTS2", "Embeddings", "nuts2")]
     two_targets(ax, [c[0] for c in cases],
                 [(score(m, "logOC", sch), score(m, "logSG_SOC", sch)) for _, m, sch in cases],
-                "R², mean of five test folds")
+                "R² on log(x + 1), mean of 5 folds")
     st.panel(ax, "A", "Two targets", x=0.0, y=1.04)
     ax_a = ax
 
@@ -418,8 +418,8 @@ def fig6():
             fontsize=8, color=C["muted"])
     ax.set_xlabel("Measured SOC (g kg$^{-1}$)")
     ax.set_ylabel("SoilGrids SOC (g kg$^{-1}$)")
-    ax.text(0.96, 0.05, f"R² = {d['r2_log']:.2f}\nr² = {d['r_squared_log']:.2f}", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=8)
+    ax.text(0.96, 0.05, f"log scale\nR² = {d['r2_log']:.2f}, r² = {d['r_squared_log']:.2f}",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=8)
     ax_b = ax
 
     # C: within land cover classes
@@ -427,7 +427,7 @@ def fig6():
     order = ["Cropland", "Bareland", "Grassland", "Shrubland", "Woodland"]
     two_targets(ax, order, [(pick(lc, "r2", land_cover=o, model="Embeddings"),
                              pick(lc, "r2", land_cover=o, model="Embeddings to SoilGrids")) for o in order],
-                "R² within class")
+                "R² on log(x + 1) within class")
     st.panel(ax, "C", "By land cover", x=0.0, y=1.04)
 
     # panel B is square and shorter: align its title with A and C

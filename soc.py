@@ -3,7 +3,7 @@ import pandas as pd
 from lightgbm import LGBMRegressor
 from sklearn.linear_model import RidgeCV
 from sklearn.metrics import r2_score
-from sklearn.model_selection import GroupKFold, KFold
+from sklearn.model_selection import GroupKFold, KFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -30,10 +30,12 @@ def load_data():
     keep = ["POINTID", "OC", "N", "pH_H2O", "NUTS_0", "NUTS_2",
             "TH_LAT", "TH_LONG", "Elev", "LC0_Desc"]
     predictors = cfg.EMBEDDINGS + cfg.SPECTRAL + cfg.SOILGRIDS
-    df = lucas[keep].merge(gee[["POINTID"] + predictors], on="POINTID", how="inner")
+    # validate: each POINTID must appear once in both tables, or pandas stops here
+    df = lucas[keep].merge(gee[["POINTID"] + predictors], on="POINTID", how="inner",
+                           validate="one_to_one")
 
     sdg = ["STATUS_2023", "LPD_2008_2023", "LC_DEGRADATION_2015_2023", "SOC_PCT_CHANGE_2015_2023"]
-    df = df.merge(trends[["POINTID"] + sdg], on="POINTID", how="left")
+    df = df.merge(trends[["POINTID"] + sdg], on="POINTID", how="left", validate="one_to_one")
 
     for col in ["OC", "N", "pH_H2O", "Elev"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
@@ -77,28 +79,63 @@ def folds(df, scheme):
     raise ValueError(scheme)
 
 
-def cross_validate(df, features, target, splits, model=ridge):
-    """Fit one model per fold. Returns out-of-fold predictions and fold R2."""
+def cross_validate(df, features, target, splits, model=ridge, sigma2=False):
+    """Fit one model per fold. Returns out-of-fold predictions and fold R2.
+
+    With sigma2=True it also returns, for every site, the variance of the
+    log-scale residuals of the training part of its fold. The residuals come
+    from an inner 5-fold cross-validation on the training sites only, so the
+    test sites are never used. This variance is needed for the bias correction
+    of the back transformation (errors_gkg).
+    """
     X = df[features].to_numpy()
     y = df[target].to_numpy()
     pred = np.full(len(df), np.nan)
+    s2 = np.full(len(df), np.nan)
     fold_r2 = []
     for train, test in splits:
         m = model().fit(X[train], y[train])
         pred[test] = m.predict(X[test])
         fold_r2.append(r2_score(y[test], pred[test]))
+        if sigma2:
+            inner = KFold(cfg.N_FOLDS, shuffle=True, random_state=cfg.SEED)
+            res = y[train] - cross_val_predict(model(), X[train], y[train], cv=inner)
+            s2[test] = np.var(res)
+    if sigma2:
+        return pred, np.array(fold_r2), s2
     return pred, np.array(fold_r2)
 
 
-def errors_gkg(obs_gkg, pred_log):
-    """RMSE, MAE and median absolute error in g/kg.
+def errors_gkg(obs_gkg, pred_log, s2=None):
+    """RMSE, MAE, median absolute error, mean bias and R2 in g/kg.
 
-    Predictions are back-transformed with exp(x) - 1, without bias correction.
+    Without s2, predictions are back-transformed with exp(x) - 1, which gives the
+    median of the predicted SOC. With s2, the variance of the log-scale residuals,
+    they are back-transformed with exp(x + s2/2) - 1, the usual correction for
+    log-normal errors, which gives the mean.
     """
-    err = np.expm1(pred_log) - obs_gkg
+    obs = np.asarray(obs_gkg, dtype=float)
+    x = np.asarray(pred_log, dtype=float)
+    pred = np.expm1(x) if s2 is None else np.exp(x + np.asarray(s2) / 2) - 1
+    err = pred - obs
     return {
         "rmse": float(np.sqrt(np.mean(err ** 2))),
         "mae": float(np.mean(np.abs(err))),
         "medae": float(np.median(np.abs(err))),
         "bias": float(np.mean(err)),
+        "r2": float(r2_score(obs, pred)),
     }
+
+
+def concordance(obs, pred):
+    """Lin's concordance correlation coefficient."""
+    obs, pred = np.asarray(obs, dtype=float), np.asarray(pred, dtype=float)
+    cov = np.mean((obs - obs.mean()) * (pred - pred.mean()))
+    return float(2 * cov / (obs.var() + pred.var() + (obs.mean() - pred.mean()) ** 2))
+
+
+def rpiq(obs, pred):
+    """Ratio of performance to interquartile range: IQR of the observations / RMSE."""
+    obs, pred = np.asarray(obs, dtype=float), np.asarray(pred, dtype=float)
+    q1, q3 = np.percentile(obs, [25, 75])
+    return float((q3 - q1) / np.sqrt(np.mean((pred - obs) ** 2)))
