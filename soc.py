@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 from lightgbm import LGBMRegressor
+from sklearn.decomposition import PCA
 from sklearn.linear_model import RidgeCV
 from sklearn.metrics import r2_score
 from sklearn.model_selection import GroupKFold, KFold, cross_val_predict
@@ -58,6 +59,18 @@ def load_data():
 def ridge():
     """Standardise, then ridge regression with the penalty tuned by inner CV."""
     return make_pipeline(StandardScaler(), RidgeCV(alphas=cfg.ALPHAS, cv=5))
+
+
+def pca_ridge():
+    """Ridge on the first 11 principal components of the standardised predictors.
+
+    With the embeddings, this gives a model with as many inputs as the spectral
+    indices. Inside cross_validate the components are fitted on the training
+    part of each fold only.
+    """
+    return make_pipeline(StandardScaler(),
+                         PCA(n_components=cfg.N_COMPONENTS, random_state=cfg.SEED),
+                         RidgeCV(alphas=cfg.ALPHAS, cv=5))
 
 
 def lgbm():

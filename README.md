@@ -8,6 +8,8 @@ We compare Google AlphaEarth embeddings with Sentinel-2 spectral indices for
 predicting topsoil organic carbon at 18,462 LUCAS 2018 sites, and check how the
 scores change when the target is SoilGrids instead of the field measurement.
 
+Release `v1.0` is the version of the code used for the revised manuscript.
+
 ## Files
 
 - `gee/` - Earth Engine scripts that sample the predictors at the LUCAS points
@@ -35,7 +37,8 @@ python make_figures.py
 python make_diagrams.py
 ```
 
-`run_analysis.py` takes about 15 minutes. `requirements.txt` gives minimum
+`run_analysis.py` takes 15 to 35 minutes, depending on the machine.
+`requirements.txt` gives minimum
 versions only. The results in `results/` were produced with pandas 3.0.2,
 numpy 2.4.4, scikit-learn 1.8.0 and lightgbm 4.7.0 (recorded in
 `results/manifest.json`, with the Python version); `requirements-pinned.txt`

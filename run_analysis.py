@@ -92,6 +92,7 @@ runs = [
     ("NDVI + BSI", soc.ridge, ["NDVI", "BSI"], "logOC"),
     ("Spectral indices", soc.ridge, SPEC, "logOC"),
     ("Embeddings", soc.ridge, EMB, "logOC"),
+    ("Embeddings, 11 components", soc.pca_ridge, EMB, "logOC"),
     ("Embeddings + spectral", soc.ridge, EMB + SPEC, "logOC"),
     ("SoilGrids properties", soc.ridge, SG, "logOC"),
     ("SoilGrids + embeddings", soc.ridge, SG + EMB, "logOC"),
@@ -126,7 +127,8 @@ for name, model, feats, target in runs:
         pred = np.full(len(df), np.nan)
         pred[keep] = pred_d
         row = {"model": name, "target": target, "scheme": scheme,
-               "n_features": len(feats), "n": len(d),
+               "n_features": cfg.N_COMPONENTS if model is soc.pca_ridge else len(feats),
+               "n": len(d),
                "r2_fold_mean": fr.mean(), "r2_fold_sd": fr.std(ddof=1),
                "r2_fold_min": fr.min(), "r2_fold_max": fr.max(),
                "r2_pooled": r2_score(d[target], pred_d),
@@ -275,16 +277,31 @@ d = df[df["NUTS_0"].isin(counts[counts >= cfg.LOCO_MIN_TRAIN].index)].reset_inde
 logo = list(LeaveOneGroupOut().split(d, groups=d["NUTS_0"]))
 d["pred_emb"], _ = soc.cross_validate(d, EMB, "logOC", logo)
 d["pred_spec"], _ = soc.cross_validate(d, SPEC, "logOC", logo)
+
+
+def site_bootstrap(y, pred, n_boot=1000, seed=cfg.SEED):
+    """95% interval of the R2 of one country, resampling its sites with replacement."""
+    rng = np.random.default_rng(seed)
+    y, pred = np.asarray(y), np.asarray(pred)
+    r2 = np.empty(n_boot)
+    for b in range(n_boot):
+        i = rng.integers(0, len(y), len(y))
+        r2[b] = r2_score(y[i], pred[i])
+    return np.percentile(r2, [2.5, 97.5])
+
+
 loco = []
 for code, s in d.groupby("NUTS_0"):
     if len(s) < cfg.LOCO_MIN_REPORT:
         continue
+    lo, hi = site_bootstrap(s["logOC"], s["pred_emb"])
     loco.append({"code": code, "country": cfg.COUNTRY_NAMES[code], "n": len(s),
                  "median_oc_gkg": s["OC"].median(),
                  "r2_embeddings": r2_score(s["logOC"], s["pred_emb"]),
                  "r2_spectral": r2_score(s["logOC"], s["pred_spec"]),
                  "bias_log_embeddings": (s["pred_emb"] - s["logOC"]).mean(),
                  "r_embeddings": np.corrcoef(s["logOC"], s["pred_emb"])[0, 1],
+                 "r2_embeddings_ci95_low": lo, "r2_embeddings_ci95_high": hi,
                  **{f"{k}_gkg": v for k, v in soc.errors_gkg(s["OC"], s["pred_emb"]).items()}})
 loco = pd.DataFrame(loco).sort_values("r2_embeddings", ascending=False)
 loco.to_csv(OUT / "country_transfer.csv", index=False)

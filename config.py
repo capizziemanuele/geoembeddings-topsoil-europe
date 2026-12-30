@@ -11,6 +11,7 @@ FIGURES_DIR = Path(__file__).parent / "figures"
 SEED = 0          # used for every shuffle, folds are reproducible
 N_FOLDS = 5
 ALPHAS = np.logspace(-3, 4, 30)   # candidate ridge penalties
+N_COMPONENTS = 11  # principal components of the embeddings, as many as the indices
 
 # Leave-one-country-out: countries with fewer than 30 points are dropped
 # before fitting. Scores are reported only for countries with at least 100 points.
